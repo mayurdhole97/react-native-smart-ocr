@@ -106,6 +106,19 @@ Android rejects promises with standardized error codes:
 
 - React Native: `>= 0.74`
 
+## Screenshots
+
+Add screenshots/GIFs here (recommended):
+
+- Original image + overlayed block bounding boxes
+- Example JSON output
+
+## Roadmap
+
+- iOS OCR implementation
+- Optional number-plate oriented post-processing helpers
+- Optional debug overlay helpers (render ML Kit block/line/element boxes)
+
 ## Contributing
 
 - [Development workflow](CONTRIBUTING.md#development-workflow)
