@@ -30,8 +30,6 @@ buildscript {
 apply plugin: "com.android.library"
 apply plugin: "kotlin-android"
 
-apply plugin: "com.facebook.react"
-
 android {
   namespace "com.smartocr"
 
@@ -64,4 +62,6 @@ android {
 
 dependencies {
   implementation "com.facebook.react:react-android"
+  implementation "com.google.mlkit:text-recognition:16.0.1"
+  implementation "org.opencv:opencv:4.10.0"
 }

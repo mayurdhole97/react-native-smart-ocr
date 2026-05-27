@@ -1,5 +1,5 @@
-#import <SmartOcrSpec/SmartOcrSpec.h>
+#import <React/RCTBridgeModule.h>
 
-@interface SmartOcr : NSObject <NativeSmartOcrSpec>
+@interface SmartOcr : NSObject <RCTBridgeModule>
 
 @end

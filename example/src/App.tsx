@@ -1,20 +1,44 @@
-import { Text, View, StyleSheet } from 'react-native';
-import { multiply } from 'react-native-smart-ocr';
+import { useState } from 'react';
 
-const result = multiply(3, 7);
+import { SafeAreaView, Button, Text, ScrollView } from 'react-native';
+
+import { launchImageLibrary } from 'react-native-image-picker';
+import { SmartOCR } from 'react-native-smart-ocr';
 
 export default function App() {
+  const [result, setResult] = useState<any>(null);
+
+  const pickImage = async () => {
+    const response = await launchImageLibrary({
+      mediaType: 'photo',
+    });
+
+    const uri = response.assets?.[0]?.uri;
+
+    console.log('IMAGE URI => ', uri);
+
+    if (!uri) {
+      return;
+    }
+
+    try {
+      const res = await SmartOCR.scanImage(uri);
+
+      console.log('OCR RESULT => ', res);
+
+      setResult(res);
+    } catch (e) {
+      console.log('OCR ERROR => ', e);
+    }
+  };
+
   return (
-    <View style={styles.container}>
-      <Text>Result: {result}</Text>
-    </View>
+    <SafeAreaView style={{ flex: 1, padding: 20 }}>
+      <Button title="Pick Image" onPress={pickImage} />
+
+      <ScrollView>
+        <Text style={{ marginTop: 20 }}>{JSON.stringify(result, null, 2)}</Text>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});

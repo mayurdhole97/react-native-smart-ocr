@@ -48,6 +48,15 @@ example/ios/Pods
 # Ruby
 example/vendor/
 
+example/node_modules
+example/android/build
+example/android/app/build
+example/ios/build
+
+SmartOCRExample/node_modules
+SmartOCRExample/android/build
+SmartOCRExample/android/app/build
+SmartOCRExample/ios/build
 # node.js
 #
 node_modules/
@@ -84,3 +93,6 @@ android/generated
 
 # React Native Nitro Modules
 nitrogen/
+
+# Local standalone app (not used by workspace)
+SmartOCRExample/

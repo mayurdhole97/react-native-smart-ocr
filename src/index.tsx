@@ -1,1 +1,2 @@
-export { multiply } from './multiply';
+export { SmartOCR } from './smartOcr/SmartOCR';
+export type { SmartOCRScanOptions, SmartOCRScanResult } from './smartOcr/types';

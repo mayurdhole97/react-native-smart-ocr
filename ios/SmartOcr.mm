@@ -1,21 +1,29 @@
 #import "SmartOcr.h"
 
 @implementation SmartOcr
-- (NSNumber *)multiply:(double)a b:(double)b {
-    NSNumber *result = @(a * b);
+RCT_EXPORT_MODULE(SmartOCR)
 
-    return result;
-}
-
-- (std::shared_ptr<facebook::react::TurboModule>)getTurboModule:
-    (const facebook::react::ObjCTurboModule::InitParams &)params
+RCT_EXPORT_METHOD(scanImage:(id)options
+                  resolver:(RCTPromiseResolveBlock)resolve
+                  rejecter:(RCTPromiseRejectBlock)reject)
 {
-    return std::make_shared<facebook::react::NativeSmartOcrSpecJSI>(params);
-}
+  NSString *path = nil;
+  if ([options isKindOfClass:[NSString class]]) {
+    path = (NSString *)options;
+  } else if ([options isKindOfClass:[NSDictionary class]]) {
+    path = ((NSDictionary *)options)[@"path"];
+  }
+  if (path == nil || ![path isKindOfClass:[NSString class]] || path.length == 0) {
+    reject(@"SMART_OCR_INVALID_PATH", @"Expected 'path' to be a non-empty string", nil);
+    return;
+  }
 
-+ (NSString *)moduleName
-{
-  return @"SmartOcr";
+  resolve(@{
+    @"text": @"iOS OCR not implemented yet",
+    @"confidence": @(0),
+    @"processingTime": @(0),
+    @"blocks": @[],
+  });
 }
 
 @end
